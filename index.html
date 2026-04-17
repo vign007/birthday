@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vignesh ❤️ Nikitha — Love Journey</title>
+  <meta name="description" content="A dreamy antigravity love story app for Vignesh & Nikitha — floating memories in cosmic space." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+
+<div class="mobile-frame" id="app">
+
+  <!-- ==================== TOAST ==================== -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ==================== SPLASH SCREEN ==================== -->
+  <div class="screen splash-screen active" id="screen-splash" onclick="navigateTo('home')">
+
+    <!-- Particles: Stars & Hearts -->
+    <div class="splash-particles" id="splashParticles"></div>
+
+    <div class="splash-content">
+      <div class="splash-ring">
+        <span class="splash-heart-icon">💕</span>
+      </div>
+      <h1 class="splash-title">Vignesh ❤️ Nikitha</h1>
+      <p class="splash-subtitle">"With you, I forgot gravity exists ❤️"</p>
+      <span class="splash-tap-hint">Tap to begin your journey</span>
+    </div>
+  </div>
+
+  <!-- ==================== HOME SCREEN ==================== -->
+  <div class="screen home-screen" id="screen-home">
+    <div class="ambient-particles" id="homeStars"></div>
+
+    <!-- Header -->
+    <div class="home-header">
+      <div class="home-header-left">
+        <h2>Vignesh ❤️ Nikitha</h2>
+        <p>Together since <span id="togetherSince">1,234 days</span></p>
+      </div>
+      <div class="home-header-right" onclick="navigateTo('profile')">✨</div>
+    </div>
+
+    <!-- Hero -->
+    <div class="home-hero">
+      <span class="home-hero-emoji">👩‍❤️‍👨</span>
+      <h3>Our Cosmic Love</h3>
+      <p>"Every moment with you is a star in our universe"</p>
+    </div>
+
+    <!-- Love Stats -->
+    <div class="love-stats">
+      <div class="stat-orb">
+        <span class="stat-icon">🌙</span>
+        <span class="stat-value" id="statDays">1,234</span>
+        <span class="stat-label">Days</span>
+      </div>
+      <div class="stat-orb">
+        <span class="stat-icon">📸</span>
+        <span class="stat-value">48</span>
+        <span class="stat-label">Memories</span>
+      </div>
+      <div class="stat-orb">
+        <span class="stat-icon">💌</span>
+        <span class="stat-value">2.1K</span>
+        <span class="stat-label">Messages</span>
+      </div>
+    </div>
+
+    <!-- Latest Memory -->
+    <div class="section-title">
+      <h3>✨ Latest Memory</h3>
+    </div>
+    <div class="latest-memory">
+      <img class="latest-memory-img" src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=600&h=360&fit=crop&q=80" alt="Sunset walk on the beach" />
+      <span class="latest-memory-badge">🌟 New</span>
+      <div class="latest-memory-body">
+        <h4>Sunset Walk on the Beach</h4>
+        <span class="memory-date">📅 March 28, 2026</span>
+        <p>The sky painted our love story in shades of gold and pink. Every wave whispered your name.</p>
+      </div>
+    </div>
+
+    <!-- Memory Cards -->
+    <div class="section-title">
+      <h3>🪐 Floating Memories</h3>
+      <a onclick="navigateTo('journey')">See All →</a>
+    </div>
+    <div class="memory-scroll">
+      <div class="memory-card">
+        <img class="memory-card-img" src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=440&h=320&fit=crop&q=80" alt="First Date" />
+        <div class="memory-card-body">
+          <h4>First Date</h4>
+          <span class="memory-date">📅 Jan 15, 2023</span>
+          <p>The day the universe conspired to bring us together... coffee, laughter, and butterflies.</p>
+        </div>
+      </div>
+      <div class="memory-card">
+        <img class="memory-card-img" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=440&h=320&fit=crop&q=80" alt="Mountain Trip" />
+        <div class="memory-card-body">
+          <h4>Mountain Adventures</h4>
+          <span class="memory-date">📅 Oct 5, 2023</span>
+          <p>Above the clouds, just you and me. The world felt infinite and so did our love.</p>
+        </div>
+      </div>
+      <div class="memory-card">
+        <img class="memory-card-img" src="https://images.unsplash.com/photo-1474552226712-ac0f0961a954?w=440&h=320&fit=crop&q=80" alt="Anniversary Dinner" />
+        <div class="memory-card-body">
+          <h4>Our Anniversary</h4>
+          <span class="memory-date">📅 Jan 15, 2024</span>
+          <p>One year of cosmic love. Candles, stars, and promises that echo in eternity.</p>
+        </div>
+      </div>
+      <div class="memory-card">
+        <img class="memory-card-img" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=440&h=320&fit=crop&q=80" alt="Beach Day" />
+        <div class="memory-card-body">
+          <h4>Beach Day Magic</h4>
+          <span class="memory-date">📅 Jun 20, 2024</span>
+          <p>Sand between our toes, salt in the air, and love in every wave.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+      <div class="nav-item active" data-screen="home">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">Home</span>
+      </div>
+      <div class="nav-item" data-screen="journey">
+        <span class="nav-icon">🪐</span>
+        <span class="nav-label">Journey</span>
+      </div>
+      <div class="nav-item add-btn" data-screen="add">
+        <div class="nav-icon-wrap">+</div>
+      </div>
+      <div class="nav-item" data-screen="chat">
+        <span class="nav-icon">💬</span>
+        <span class="nav-label">Chat</span>
+      </div>
+      <div class="nav-item" data-screen="profile">
+        <span class="nav-icon">👤</span>
+        <span class="nav-label">Profile</span>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ==================== JOURNEY SCREEN ==================== -->
+  <div class="screen journey-screen" id="screen-journey">
+    <div class="ambient-particles" id="journeyStars"></div>
+
+    <div class="journey-header">
+      <h2>🪐 Love Journey</h2>
+      <p>Floating through our beautiful memories</p>
+    </div>
+
+    <div class="journey-bubbles">
+      <div class="journey-bubble">
+        <img class="journey-bubble-img" src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=700&h=360&fit=crop&q=80" alt="First Date" />
+        <div class="journey-bubble-content">
+          <h4>Where It All Began ✨</h4>
+          <span class="journey-date">🗓️ January 15, 2023</span>
+          <p>"You smiled, and the universe rearranged itself so I could see you better. That first cup of coffee tasted like the beginning of forever."</p>
+        </div>
+      </div>
+
+      <div class="journey-connector"></div>
+
+      <div class="journey-bubble">
+        <img class="journey-bubble-img" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=700&h=360&fit=crop&q=80" alt="Mountain Trip" />
+        <div class="journey-bubble-content">
+          <h4>Chasing Horizons Together 🏔️</h4>
+          <span class="journey-date">🗓️ October 5, 2023</span>
+          <p>"Above the clouds, we found a love that's higher than any mountain. Every step with you was a step closer to heaven."</p>
+        </div>
+      </div>
+
+      <div class="journey-connector"></div>
+
+      <div class="journey-bubble">
+        <img class="journey-bubble-img" src="https://images.unsplash.com/photo-1474552226712-ac0f0961a954?w=700&h=360&fit=crop&q=80" alt="Anniversary" />
+        <div class="journey-bubble-content">
+          <h4>One Year of Stars 🌟</h4>
+          <span class="journey-date">🗓️ January 15, 2024</span>
+          <p>"365 days of loving you, and every single one felt like a gift wrapped in stardust and sealed with a kiss."</p>
+        </div>
+      </div>
+
+      <div class="journey-connector"></div>
+
+      <div class="journey-bubble">
+        <img class="journey-bubble-img" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=700&h=360&fit=crop&q=80" alt="Beach" />
+        <div class="journey-bubble-content">
+          <h4>Ocean of Love 🌊</h4>
+          <span class="journey-date">🗓️ June 20, 2024</span>
+          <p>"The ocean reminded me of your depth — beautiful, mysterious, and endlessly captivating. I could drown in your love forever."</p>
+        </div>
+      </div>
+
+      <div class="journey-connector"></div>
+
+      <div class="journey-bubble">
+        <img class="journey-bubble-img" src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=700&h=360&fit=crop&q=80" alt="Sunset" />
+        <div class="journey-bubble-content">
+          <h4>Golden Hour, Golden Us 🌅</h4>
+          <span class="journey-date">🗓️ March 28, 2026</span>
+          <p>"As the sun dipped below the horizon, painting the sky in our colors, I knew — this love story is written in the stars."</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Nav (duplicate for each screen) -->
+    <nav class="bottom-nav">
+      <div class="nav-item" data-screen="home"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></div>
+      <div class="nav-item active" data-screen="journey"><span class="nav-icon">🪐</span><span class="nav-label">Journey</span></div>
+      <div class="nav-item add-btn" data-screen="add"><div class="nav-icon-wrap">+</div></div>
+      <div class="nav-item" data-screen="chat"><span class="nav-icon">💬</span><span class="nav-label">Chat</span></div>
+      <div class="nav-item" data-screen="profile"><span class="nav-icon">👤</span><span class="nav-label">Profile</span></div>
+    </nav>
+  </div>
+
+  <!-- ==================== ADD MEMORY SCREEN ==================== -->
+  <div class="screen add-screen" id="screen-add">
+    <div class="ambient-particles" id="addStars"></div>
+
+    <div class="add-header">
+      <h2>🌠 Create Memory</h2>
+      <p>Capture a moment in the stars</p>
+    </div>
+
+    <form class="add-form" id="addMemoryForm" onsubmit="return false;">
+      <div class="add-upload-zone" id="uploadZone">
+        <div class="upload-orb">📷</div>
+        <p>Tap to Upload Photo</p>
+        <span class="upload-hint">PNG, JPG up to 10MB</span>
+      </div>
+
+      <div class="floating-input">
+        <label>Title</label>
+        <input type="text" id="memoryTitle" placeholder="Name this memory..." />
+      </div>
+
+      <div class="floating-input">
+        <label>Date</label>
+        <input type="date" id="memoryDate" />
+      </div>
+
+      <div class="floating-input">
+        <label>Story</label>
+        <textarea id="memoryStory" placeholder="Write the story behind this memory..."></textarea>
+      </div>
+
+      <div class="mood-selector">
+        <p class="mood-label">How did it feel?</p>
+        <div class="mood-options">
+          <div class="mood-option" data-mood="happy" onclick="selectMood(this)">
+            <span class="mood-emoji">😊</span>
+            <span class="mood-text">Happy</span>
+          </div>
+          <div class="mood-option" data-mood="romantic" onclick="selectMood(this)">
+            <span class="mood-emoji">🥰</span>
+            <span class="mood-text">Romantic</span>
+          </div>
+          <div class="mood-option" data-mood="emotional" onclick="selectMood(this)">
+            <span class="mood-emoji">🥹</span>
+            <span class="mood-text">Emotional</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="add-submit" type="button" onclick="submitMemory()">
+        ✨ Save to the Stars
+      </button>
+    </form>
+
+    <nav class="bottom-nav">
+      <div class="nav-item" data-screen="home"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></div>
+      <div class="nav-item" data-screen="journey"><span class="nav-icon">🪐</span><span class="nav-label">Journey</span></div>
+      <div class="nav-item add-btn active" data-screen="add"><div class="nav-icon-wrap">+</div></div>
+      <div class="nav-item" data-screen="chat"><span class="nav-icon">💬</span><span class="nav-label">Chat</span></div>
+      <div class="nav-item" data-screen="profile"><span class="nav-icon">👤</span><span class="nav-label">Profile</span></div>
+    </nav>
+  </div>
+
+  <!-- ==================== CHAT SCREEN ==================== -->
+  <div class="screen chat-screen" id="screen-chat">
+
+    <div class="chat-header">
+      <div class="chat-avatar">💕</div>
+      <div class="chat-header-info">
+        <h3>Nikitha</h3>
+        <p>● Online now</p>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-bubble received">
+        Good morning, my star ☀️💛
+        <span class="chat-time">9:01 AM</span>
+      </div>
+      <div class="chat-bubble sent">
+        Hey beautiful! Missing you already 🥺💕
+        <span class="chat-time">9:02 AM</span>
+      </div>
+      <div class="chat-bubble received">
+        Aww you're so sweet 🥰 Remember our sunset walk yesterday?
+        <span class="chat-time">9:03 AM</span>
+      </div>
+      <div class="chat-bubble sent">
+        How could I forget? 🌅 The sky was literally painting our love story
+        <span class="chat-time">9:04 AM</span>
+      </div>
+      <div class="chat-bubble received">
+        You and your poetic words 😂💖 That's why I fell for you
+        <span class="chat-time">9:05 AM</span>
+      </div>
+      <div class="chat-bubble sent">
+        And I fell for your smile that outshines every star ✨
+        <span class="chat-time">9:06 AM</span>
+      </div>
+      <div class="chat-bubble received">
+        Stop ittt 🙈💕 You're making me blush at work!
+        <span class="chat-time">9:07 AM</span>
+      </div>
+      <div class="chat-bubble sent">
+        Let the whole world know how much I love you 🌍❤️
+        <span class="chat-time">9:08 AM</span>
+      </div>
+      <div class="chat-bubble received">
+        I love you infinity times infinity 💝🔁
+        <span class="chat-time">9:09 AM</span>
+      </div>
+      <div class="chat-bubble sent">
+        With you, I forgot gravity exists 🚀💫
+        <span class="chat-time">9:10 AM</span>
+      </div>
+    </div>
+
+    <div class="chat-input-bar">
+      <input class="chat-input" id="chatInput" type="text" placeholder="Type your love note..." onkeydown="if(event.key==='Enter')sendChat()" />
+      <button class="chat-send-btn" onclick="sendChat()">💌</button>
+    </div>
+
+    <nav class="bottom-nav">
+      <div class="nav-item" data-screen="home"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></div>
+      <div class="nav-item" data-screen="journey"><span class="nav-icon">🪐</span><span class="nav-label">Journey</span></div>
+      <div class="nav-item add-btn" data-screen="add"><div class="nav-icon-wrap">+</div></div>
+      <div class="nav-item active" data-screen="chat"><span class="nav-icon">💬</span><span class="nav-label">Chat</span></div>
+      <div class="nav-item" data-screen="profile"><span class="nav-icon">👤</span><span class="nav-label">Profile</span></div>
+    </nav>
+  </div>
+
+  <!-- ==================== PROFILE SCREEN ==================== -->
+  <div class="screen profile-screen" id="screen-profile">
+    <div class="ambient-particles" id="profileStars"></div>
+
+    <div class="profile-header">
+      <div class="profile-galaxy">
+        <div class="profile-orbit orbit-1"></div>
+        <div class="profile-orbit orbit-2"></div>
+        <div class="profile-photo">👩‍❤️‍👨</div>
+        <div class="orbit-dot dot-1">📸</div>
+        <div class="orbit-dot dot-2">💬</div>
+        <div class="orbit-dot dot-3">🌟</div>
+        <div class="orbit-dot dot-4">🎵</div>
+      </div>
+      <h2 class="profile-name">Vignesh & Nikitha</h2>
+      <p class="profile-since">Together since January 15, 2023</p>
+    </div>
+
+    <div class="profile-stats">
+      <div class="profile-stat-card">
+        <span class="psc-icon">🌙</span>
+        <span class="psc-value" id="profileDays">1,234</span>
+        <span class="psc-label">Days Together</span>
+      </div>
+      <div class="profile-stat-card">
+        <span class="psc-icon">📸</span>
+        <span class="psc-value">48</span>
+        <span class="psc-label">Memories</span>
+      </div>
+      <div class="profile-stat-card">
+        <span class="psc-icon">💌</span>
+        <span class="psc-value">2,147</span>
+        <span class="psc-label">Love Notes</span>
+      </div>
+      <div class="profile-stat-card">
+        <span class="psc-icon">🎵</span>
+        <span class="psc-value">36</span>
+        <span class="psc-label">Our Songs</span>
+      </div>
+    </div>
+
+    <div class="special-dates">
+      <h3>💫 Special Dates</h3>
+      <div class="special-date-item">
+        <div class="sdi-icon">💕</div>
+        <div class="sdi-info">
+          <h4>First Meeting</h4>
+          <p>January 15, 2023 — "The day the stars aligned"</p>
+        </div>
+      </div>
+      <div class="special-date-item">
+        <div class="sdi-icon">💍</div>
+        <div class="sdi-info">
+          <h4>First Kiss</h4>
+          <p>March 14, 2023 — "Time stopped and the world disappeared"</p>
+        </div>
+      </div>
+      <div class="special-date-item">
+        <div class="sdi-icon">🎂</div>
+        <div class="sdi-info">
+          <h4>First Anniversary</h4>
+          <p>January 15, 2024 — "365 days of stardust and smiles"</p>
+        </div>
+      </div>
+      <div class="special-date-item">
+        <div class="sdi-icon">🏡</div>
+        <div class="sdi-info">
+          <h4>Moved In Together</h4>
+          <p>August 1, 2024 — "Our universe got an address"</p>
+        </div>
+      </div>
+    </div>
+
+    <nav class="bottom-nav">
+      <div class="nav-item" data-screen="home"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></div>
+      <div class="nav-item" data-screen="journey"><span class="nav-icon">🪐</span><span class="nav-label">Journey</span></div>
+      <div class="nav-item add-btn" data-screen="add"><div class="nav-icon-wrap">+</div></div>
+      <div class="nav-item" data-screen="chat"><span class="nav-icon">💬</span><span class="nav-label">Chat</span></div>
+      <div class="nav-item active" data-screen="profile"><span class="nav-icon">👤</span><span class="nav-label">Profile</span></div>
+    </nav>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
